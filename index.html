@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Pantalla Completa</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1f4037);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #fff;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.login-container {
+    background: rgba(0,0,0,0.85);
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.7);
+    width: 400px;
+    text-align: center;
+    z-index: 1;
+}
+
+h2 { margin-bottom: 25px; font-weight: 400; letter-spacing: 1px; }
+
+input[type="text"], select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 20px 0;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    font-size: 16px;
+    background: rgba(255,255,255,0.2);
+    color: #000;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus, select:focus {
+    background: rgba(255,255,255,0.3);
+    box-shadow: 0 0 15px #4CAF50;
+}
+
+::placeholder { color: rgba(0,0,0,0.6); }
+
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #4CAF50;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    color: white;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* Mensaje pantalla completa */
+#full-message {
+    display: none; /* Empieza oculto */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.95);
+    color: #fff;
+    font-size: 2em;
+    font-weight: bold;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    z-index: 1000;
+    animation: fadeInMsg 1s ease;
+}
+
+@keyframes fadeInMsg {
+    0% {opacity: 0;}
+    100% {opacity: 1;}
+}
+</style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Iniciar Sesión</h2>
+
+    <!-- Nombre -->
+    <input type="text" id="username" placeholder="Ingresa tu nombre">
+
+    <!-- Qué eres -->
+    <label for="identity">¿Qué eres?</label>
+    <select id="identity">
+        <option value="" disabled selected>Selecciona una opción</option>
+        <option value="Una tonta|Un tonto">Una tonta / Un tonto</option>
+        <option value="Un mugroso|Una mugrosa">Un mugroso / Una mugrosa</option>
+        <option value="Una patisucia|Un patisucio">Una patisucia / Un patisucio</option>
+        <option value="Un payaso|Una payasa">Un payaso / Una payasa</option>
+        <option value="Una tierrudapatiseca|Un tierrudapatiseco">Una tierrudapatiseca / Un tierrudapatiseco</option>
+    </select>
+
+    <!-- Género -->
+    <label for="gender">Género:</label>
+    <select id="gender">
+        <option value="" disabled selected>Selecciona tu género</option>
+        <option value="f">Mujer</option>
+        <option value="m">Hombre</option>
+    </select>
+
+    <!-- Javier -->
+    <label for="javier">Consideras que Javier es la Fokin cabra:</label>
+    <select id="javier">
+        <option value="" disabled selected>Selecciona una opción</option>
+        <option value="Si">Si</option>
+        <option value="Obvio si">Obvio si</option>
+        <option value="Si y con una ventaja absurda">Si y con una ventaja absurda</option>
+    </select>
+
+    <button onclick="login()">Entrar</button>
+</div>
+
+<!-- Mensaje pantalla completa -->
+<div id="full-message"></div>
+
+<script>
+function login() {
+    const username = document.getElementById('username').value.trim();
+    const identityValue = document.getElementById('identity').value;
+    const gender = document.getElementById('gender').value;
+    const javierAnswer = document.getElementById('javier').value;
+    const fullMsg = document.getElementById('full-message');
+
+    // Validaciones
+    if(username === "") { alert("Ingresa tu nombre"); return; }
+    if(!identityValue) { alert("Selecciona qué eres"); return; }
+    if(!gender) { alert("Selecciona tu género"); return; }
+    if(!javierAnswer) { alert("Responde la pregunta sobre Javier"); return; }
+
+    // Ajustar identidad según género
+    let chosenIdentity = gender === "f" ? identityValue.split("|")[0] : identityValue.split("|")[1];
+
+    // Mensaje final corregido
+    fullMsg.textContent = `${username}, definitivamente eres ${chosenIdentity}, la inteligencia te persigue pero vos sos más rápido, chanda.`;
+
+    // Mostrar mensaje en pantalla completa
+    fullMsg.style.display = "flex";
+}
+</script>
+
+</body>
+</html>
